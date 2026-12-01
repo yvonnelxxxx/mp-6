@@ -1,4 +1,5 @@
 import Image from "next/image";
+import {redirect} from "next/navigation";
 import { auth }  from "@/auth";
 
 
@@ -7,7 +8,7 @@ export default async function UserInfo() {
     const session = await auth();
     const user = session?.user;
     if(!user){
-        throw new Error("user not found");
+        redirect("/");
     }
     return (
         <div>
